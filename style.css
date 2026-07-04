@@ -1,0 +1,175 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #17132f;
+  background-image: url("data:image/svg+xml,%3Csvg width='1200' height='900' viewBox='0 0 1200 900' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='1200' height='900' fill='%2317132f'/%3E%3Ccircle cx='160' cy='130' r='90' fill='%23ff4ecd'/%3E%3Ccircle cx='1040' cy='160' r='120' fill='%2300d4ff'/%3E%3Ccircle cx='980' cy='760' r='95' fill='%23ffd166'/%3E%3Ccircle cx='190' cy='730' r='125' fill='%236a5cff'/%3E%3Cpath d='M0 420 C180 330 280 540 460 445 C650 345 780 475 950 380 C1080 305 1130 330 1200 295 L1200 900 L0 900 Z' fill='%2328e0ae' opacity='0.85'/%3E%3Cpath d='M0 520 C160 440 340 620 520 510 C720 390 850 560 1040 465 C1120 425 1170 420 1200 410 L1200 900 L0 900 Z' fill='%23ff4e70' opacity='0.7'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='5' opacity='0.8'%3E%3Cpath d='M320 110 l35 35 l-35 35 l-35 -35 z'/%3E%3Cpath d='M780 105 l30 30 l-30 30 l-30 -30 z'/%3E%3Cpath d='M650 710 l42 42 l-42 42 l-42 -42 z'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='0.9'%3E%3Ccircle cx='470' cy='180' r='8'/%3E%3Ccircle cx='880' cy='250' r='7'/%3E%3Ccircle cx='340' cy='610' r='9'/%3E%3Ccircle cx='1080' cy='560' r='8'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='4' stroke-linecap='round' opacity='0.65'%3E%3Cpath d='M110 320 h95'/%3E%3Cpath d='M110 345 h60'/%3E%3Cpath d='M930 610 h115'/%3E%3Cpath d='M930 640 h75'/%3E%3Cpath d='M555 95 h110'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.app {
+  width: 100%;
+  max-width: 520px;
+}
+
+.todo-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+  padding: 32px;
+  border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+h1 {
+  text-align: center;
+  color: #261447;
+  margin-bottom: 24px;
+  font-size: 34px;
+}
+
+.todo-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.todo-form input {
+  flex: 1;
+  border: 2px solid #ddd7ff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 16px;
+  outline: none;
+  transition: 0.25s;
+}
+
+.todo-form input:focus {
+  border-color: #6a5cff;
+  box-shadow: 0 0 0 4px rgba(106, 92, 255, 0.18);
+}
+
+.todo-form button,
+.action-btn {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.todo-form button {
+  background: linear-gradient(135deg, #ff4ecd, #6a5cff);
+  color: white;
+}
+
+.todo-form button:hover,
+.action-btn:hover {
+  transform: translateY(-2px);
+}
+
+.todo-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.todo-item {
+  background: linear-gradient(135deg, #ffffff, #f2f0ff);
+  border: 1px solid #e2dcff;
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: popIn 0.25s ease;
+}
+
+.todo-text {
+  flex: 1;
+  color: #261447;
+  font-size: 16px;
+  word-break: break-word;
+}
+
+.edit-input {
+  flex: 1;
+  border: 2px solid #00bcd4;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 15px;
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn {
+  background: #00d4ff;
+  color: #102331;
+}
+
+.delete-btn {
+  background: #ff4e70;
+  color: white;
+}
+
+.save-btn {
+  background: #35d07f;
+  color: white;
+}
+
+.empty {
+  text-align: center;
+  color: #746c91;
+  padding: 18px;
+  font-weight: 600;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .todo-card {
+    padding: 24px;
+  }
+
+  .todo-form {
+    flex-direction: column;
+  }
+
+  .todo-form button {
+    width: 100%;
+  }
+
+  .todo-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .actions {
+    justify-content: flex-end;
+  }
+}
